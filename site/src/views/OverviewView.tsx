@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { FINDINGS } from '../findings';
-import { SCREENS, THIS_REPO, UPSTREAM_REPO } from '../screens';
+import { GROUPS, SCREENS, THIS_REPO, UPSTREAM_REPO } from '../screens';
 import type { Results } from '../types';
 
 interface Props {
@@ -92,6 +92,42 @@ export function OverviewView({ results, navigate }: Props) {
             Read the findings
           </Link>
         </article>
+      </section>
+
+      <section className="by-screen" aria-label="Checks per screen">
+        <h2>Every screen</h2>
+        <table className="screen-table">
+          <thead>
+            <tr>
+              <th>Screen</th>
+              <th>Program</th>
+              <th className="num">Checks</th>
+              <th className="num">Match</th>
+              <th className="num">Differ</th>
+            </tr>
+          </thead>
+          <tbody>
+            {GROUPS.flatMap((g) => g.screens).map((sc) => {
+              const mine = results.results.filter((r) => r.program === sc.program);
+              const match = mine.filter((r) => r.verdict === 'match').length;
+              return (
+                <tr key={sc.program}>
+                  <td>
+                    <Link hash={`#/checks/${sc.program}`} navigate={navigate}>
+                      {sc.name}
+                    </Link>
+                  </td>
+                  <td>
+                    <code>{sc.program}</code>
+                  </td>
+                  <td className="num">{mine.length}</td>
+                  <td className="num good-n">{match}</td>
+                  <td className={`num ${mine.length - match > 0 ? 'warn-n' : 'muted'}`}>{mine.length - match}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </section>
 
       {featured ? (

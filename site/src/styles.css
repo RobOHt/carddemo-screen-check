@@ -905,3 +905,57 @@ pre {
     grid-column: 2;
   }
 }
+
+/* Per-screen table */
+
+.by-screen {
+  margin-top: 0.9rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.3rem;
+}
+
+.screen-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.screen-table th,
+.screen-table td {
+  text-align: left;
+  padding: 0.38rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.screen-table thead th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--faint);
+}
+
+.screen-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.good-n {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.warn-n {
+  color: var(--warn);
+  font-weight: 700;
+}
+
+/* Keyboard focus */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

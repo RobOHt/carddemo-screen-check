@@ -41,7 +41,9 @@ async function loadChecks(): Promise<Check[]> {
     if (ids.has(c.id)) throw new Error(`duplicate check id ${c.id}`);
     ids.add(c.id);
   }
-  return only ? checks.filter((c) => c.id.startsWith(only) || c.program === only) : checks;
+  if (!only) return checks;
+  const wanted = only.split(',').map((w) => w.trim()).filter(Boolean);
+  return checks.filter((c) => wanted.some((w) => c.id.startsWith(w) || c.program === w));
 }
 
 class SetupError extends Error {}
