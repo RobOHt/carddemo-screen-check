@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<!-- An empty placeholder for Mechanical Orchard's private screen-test library, a test-scoped
+	     dependency of aws-carddemo-web. It lets the module's main code build with tests skipped;
+	     the screen tests themselves need the real library and the COBOL oracle. -->
+	<groupId>com.mechanicalorchard.screentest</groupId>
+	<artifactId>screen-test</artifactId>
+	<version>0.1.22</version>
+	<packaging>jar</packaging>
+</project>

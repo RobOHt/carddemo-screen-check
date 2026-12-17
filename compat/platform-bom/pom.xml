@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!--
+	  A stand-in for Mechanical Orchard's private platform BOM, so the parent POM resolves.
+	  Maven validates every module's POM even when only aws-carddemo-web is built, so the batch
+	  module's private libraries get a version here. None of them exists outside Mechanical
+	  Orchard, so the batch module still cannot be built; only the web module is.
+	-->
+	<groupId>com.mechanicalorchard.imogen</groupId>
+	<artifactId>platform-bom</artifactId>
+	<version>2026-11-17.1</version>
+	<packaging>pom</packaging>
+
+	<properties>
+		<not-public>0-not-public</not-public>
+	</properties>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency><groupId>com.mechanicalorchard.imogen</groupId><artifactId>runtime-core</artifactId><version>${not-public}</version></dependency>
+			<dependency><groupId>com.mechanicalorchard.imogen</groupId><artifactId>runtime-batch</artifactId><version>${not-public}</version></dependency>
+			<dependency><groupId>com.mechanicalorchard.imogen</groupId><artifactId>runtime-plugin-flat-file</artifactId><version>${not-public}</version></dependency>
+			<dependency><groupId>com.mechanicalorchard.imogen</groupId><artifactId>runtime-plugin-vsam</artifactId><version>${not-public}</version></dependency>
+			<dependency><groupId>com.mechanicalorchard.imogen</groupId><artifactId>workingstorage</artifactId><version>${not-public}</version></dependency>
+			<dependency><groupId>com.mechanicalorchard.imogen</groupId><artifactId>runtime-plugin-flat-file-test</artifactId><version>${not-public}</version></dependency>
+			<dependency><groupId>com.mechanicalorchard.imogen</groupId><artifactId>runtime-plugin-vsam-test</artifactId><version>${not-public}</version></dependency>
+			<dependency><groupId>com.mechanicalorchard.imogen</groupId><artifactId>workingstorage-test-support</artifactId><version>${not-public}</version></dependency>
+			<dependency><groupId>com.mechanicalorchard.imogen</groupId><artifactId>storage-gcs</artifactId><version>${not-public}</version></dependency>
+		</dependencies>
+	</dependencyManagement>
+</project>
