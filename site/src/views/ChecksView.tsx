@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { CheckDetail, VerdictBadge } from '../components/CheckDetail';
 import { GROUPS, screenName } from '../screens';
 import type { CheckResult, Results } from '../types';
@@ -28,6 +28,13 @@ export function ChecksView({ results, program, id, navigate }: Props) {
   const selectedProgram = program ?? GROUPS[0]?.screens[0]?.program ?? 'COSGN00C';
   const checks = byProgram.get(selectedProgram) ?? [];
   const selected = checks.find((c) => c.id === id) ?? checks.find((c) => c.verdict !== 'match') ?? checks[0];
+
+  // On a narrow screen the lists stack above the check, so bring the chosen check into view.
+  useEffect(() => {
+    if (id && window.matchMedia('(max-width: 1180px)').matches) {
+      document.querySelector('.detail-pane')?.scrollIntoView({ block: 'start' });
+    }
+  }, [id]);
 
   return (
     <div className="checks-layout">
