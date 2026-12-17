@@ -14,7 +14,13 @@ const results = JSON.parse(await readFile(join(from, 'results.json'), 'utf8'));
 for (const r of results.results) {
   r.steps.forEach((s, i) => {
     if (i < r.steps.length - 1) {
+      // The explorer shows only the screen, message and x-ray of a step before the last.
       s.screen.text = '';
+      s.screen.fields = {};
+      s.screen.inputFields = [];
+      s.screen.protectedFields = [];
+      s.screen.keys = [];
+      s.screen.otherKeys = [];
     }
   });
 }

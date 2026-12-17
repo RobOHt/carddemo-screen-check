@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { FINDINGS } from '../findings';
 import { GROUPS, SCREENS, THIS_REPO, UPSTREAM_REPO } from '../screens';
 import type { Results } from '../types';
 
@@ -86,7 +85,8 @@ export function OverviewView({ results, navigate }: Props) {
         <article className="card">
           <h2>Findings</h2>
           <p>
-            {FINDINGS.length} findings from building and reading the release, including a place where the code and <code>known-differences.md</code> disagree, and every check that did not match its note.
+            Every check that did not match its note was traced to the Java and to the original COBOL, and in each the Java does what the original does while the note states a simpler rule. One more finding is a place where{' '}
+            <code>known-differences.md</code> and the code disagree, shown by a test.
           </p>
           <Link hash="#/findings" navigate={navigate}>
             Read the findings
