@@ -18,6 +18,8 @@ export interface LiveInfo {
  * api/. On GitHub Pages there is none, and the explorer shows the recorded run only.
  */
 export async function liveInfo(): Promise<LiveInfo | null> {
+  // GitHub Pages serves the recorded run only; there is no instance to ask.
+  if (location.hostname.endsWith('github.io')) return null;
   try {
     const r = await fetch('api/info', { cache: 'no-store' });
     if (!r.ok || !(r.headers.get('content-type') ?? '').includes('application/json')) return null;

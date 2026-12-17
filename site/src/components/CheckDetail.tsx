@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { rows } from '../expectations';
+import { FINDINGS } from '../findings';
 import { describeStep, verdictLabel } from '../format';
 import { screenName, sourceUrl } from '../screens';
 import type { CheckResult } from '../types';
@@ -37,6 +38,25 @@ export function CheckDetail({ check }: { check: CheckResult }) {
         </p>
         {check.note ? <p className="note">{check.note}</p> : null}
       </section>
+
+      {(() => {
+        const finding = FINDINGS.find((f) => f.checks?.includes(check.id) && f.kind !== 'kept-rule');
+        if (!finding || check.verdict === 'match') return null;
+        return (
+          <section className="why">
+            <h3>Why it differs</h3>
+            <p className="why-title">
+              <a href={`#/findings`}>{finding.title}</a>
+            </p>
+            <p>{finding.summary}</p>
+            <ul className="evidence">
+              {finding.evidence.map((e) => (
+                <li key={e.label}>{e.href ? <a href={e.href} target="_blank" rel="noreferrer">{e.label}</a> : e.label}</li>
+              ))}
+            </ul>
+          </section>
+        );
+      })()}
 
       {check.verdict === 'error' ? (
         <section>
