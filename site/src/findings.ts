@@ -103,10 +103,11 @@ export const FINDINGS: Finding[] = [
     kind: 'notes',
     title: 'On the card list, the F8 that reaches the last page counts as the first F8 on it',
     summary:
-      'The note says F8 on the last page shows the page again and "from the second time on" NO MORE PAGES TO DISPLAY. After seven F8 presses land on page 8, the very next F8 already shows the message. The release\'s own key test, which compares the Java with the oracle, expects exactly that, so the note\'s count is what is off.',
+      'The note says F8 on the last page shows the page again and "from the second time on" NO MORE PAGES TO DISPLAY. After seven F8 presses land on page 8, the very next F8 already shows the message. The original COBOL marks the last page as shown on the F8 that reaches it, and the release\'s own key test, which compares the Java with the oracle, expects exactly that, so the note\'s count is what is off.',
     evidence: [
       { label: 'COCRDLIC note, Keys', href: `${NOTES}/COCRDLIC/README.md#keys` },
       { label: 'CardList.java, the last page marked as shown (lines 532 to 542)', href: `${WEB}/cardlist/CardList.java#L532-L542` },
+      { label: 'Original COCRDLIC.cbl, the last page marked as shown by the F8 that reaches it (lines 904 to 914)', href: `${COBOL}/COCRDLIC.cbl#L904-L914` },
       { label: 'The release\'s test f8OnTheLastPageSaysThereAreNoMorePages', href: `${RELEASE}/aws-carddemo-web/src/test/java/carddemo/screens/cocrdlic/CocrdlicKeysScreenTest.java#L74-L84` },
     ],
     checks: ['COCRDLIC-23'],
@@ -129,12 +130,13 @@ export const FINDINGS: Finding[] = [
     kind: 'notes',
     title: 'An administrator who visits Account View or a card screen loses the user screens',
     summary:
-      'The four user screens are "for administrators only: a signed-on user whose stored type is A". On F3 Account View, Account Update and the card screens make the session\'s user a regular one, as the original sets CDEMO-USRTYP-USER before it transfers, and the access check reads the session, so ADMIN001 is then sent to the main menu. Those screens\' own notes say so; the user screens\' notes, which speak of the stored type, do not.',
+      'The four user screens are "for administrators only: a signed-on user whose stored type is A". On F3 Account View, Account Update and the card screens make the session\'s user a regular one, as the original sets CDEMO-USRTYP-USER in its communication area before it transfers. The access check on the user screens, one of the differences the release lists because a browser can open any address, reads that session type, so ADMIN001 is then sent to the main menu. The account and card screens\' notes say the user is lowered; the user screens\' notes, which speak of the stored type, do not.',
     evidence: [
       { label: 'COUSR00C note, URL and access', href: `${NOTES}/COUSR00C/README.md#url-and-access` },
       { label: 'AccountViewController.java, becomeRegularUser before F3 (line 78)', href: `${WEB}/accountview/AccountViewController.java#L78` },
       { label: 'AccessFilter.java, the session\'s type decides (line 65)', href: `${WEB}/access/AccessFilter.java#L65-L66` },
       { label: 'Original COACTVWC.cbl, SET CDEMO-USRTYP-USER (line 344)', href: `${COBOL}/COACTVWC.cbl#L344` },
+      { label: 'known-differences.md, A browser is not a terminal (administrator screens check who is asking)', href: `${RELEASE}/docs/known-differences.md#a-browser-is-not-a-terminal` },
     ],
     checks: ['COUSR00C-04', 'COUSR01C-31', 'COUSR02C-37', 'COUSR03C-32'],
   },

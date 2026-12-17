@@ -19,8 +19,8 @@ export function FindingsView({ results, navigate }: { results: Results; navigate
         What building, running and checking the release turned up. Each finding links to its evidence in the release at the commit the checks ran against, to the original COBOL in AWS's CardDemo where it matters, and to the checks that show it.
       </p>
       <p>
-        Every check that did not match its note was traced to its cause. In each case the Java does what the original COBOL program does, which is what the release's oracle tests hold it to, and the note states a simpler rule than the program
-        has. They are places where the notes, which a business reads as the rules, could say more.
+        Every check that did not match its note was traced to its cause. In each case the Java follows the original COBOL program, or for the user screens' access check a difference the release already lists, and the note states a
+        simpler rule than the program has. They are places where the notes, which a business reads as the rules, could say more.
       </p>
       {FINDINGS.map((f) => (
         <section key={f.id} className="finding" id={f.id}>

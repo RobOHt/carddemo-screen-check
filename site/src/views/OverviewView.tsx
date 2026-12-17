@@ -85,7 +85,7 @@ export function OverviewView({ results, navigate }: Props) {
         <article className="card">
           <h2>Findings</h2>
           <p>
-            Every check that did not match its note was traced to the Java and to the original COBOL, and in each the Java does what the original does while the note states a simpler rule. One more finding is a place where{' '}
+            Every check that did not match its note was traced to the Java and to the original COBOL, and in each the Java follows the original, or a difference the release already lists, while the note states a simpler rule. One more finding is a place where{' '}
             <code>known-differences.md</code> and the code disagree, shown by a test.
           </p>
           <Link hash="#/findings" navigate={navigate}>
