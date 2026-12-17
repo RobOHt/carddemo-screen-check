@@ -1,0 +1,16 @@
+# docker compose -f docker/compose.yaml up --build
+# The screens: http://localhost:8080/signon (ADMIN001 / PASSWORD or USER0001 / PASSWORD)
+# The x-ray:   http://localhost:8080/__xray/api/exchanges
+services:
+  carddemo:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: carddemo-screen-check:local
+    ports:
+      - "8080:8080"
+    command:
+      # The check runner reloads the sample data between checks.
+      - --carddemo.xray.allow-reset=true
+      # Screens show the date and time; a fixed clock makes every run look the same.
+      - --carddemo.clock.fixed-instant=2026-12-17T15:00:00Z
