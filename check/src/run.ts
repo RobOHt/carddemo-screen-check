@@ -25,6 +25,8 @@ const base = (arg('--base') ?? 'http://127.0.0.1:18080').replace(/\/$/u, '');
 const only = arg('--only');
 const outDir = resolve(arg('--out') ?? 'out');
 const casesDir = resolve(arg('--cases') ?? 'cases');
+/** png (default) or jpeg: JPEG keeps a published run small. */
+const shotFormat = arg('--shot-format') === 'jpeg' ? 'jpeg' : 'png';
 
 async function loadChecks(): Promise<Check[]> {
   const files = (await readdir(casesDir)).filter((f) => f.endsWith('.ts')).sort();
@@ -121,8 +123,8 @@ async function runCheck(browser: Browser, xray: Xray, check: Check, startId: num
     const last = steps.at(-1);
     if (!last) throw new SetupError('the check has no steps');
     const differences = compare(check.expect, last.screen, last.exchanges);
-    const shot = join('shots', `${check.id}.png`);
-    await page.screenshot({ path: join(outDir, shot), fullPage: true });
+    const shot = `shots/${check.id}.${shotFormat === 'jpeg' ? 'jpg' : 'png'}`;
+    await page.screenshot({ path: join(outDir, shot), fullPage: true, type: shotFormat, ...(shotFormat === 'jpeg' ? { quality: 72 } : {}) });
     result = { ...header(check), verdict: differences.length === 0 ? 'match' : 'differs', differences, steps, screenshot: shot, ms: Date.now() - started };
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);
